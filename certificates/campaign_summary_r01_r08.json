@@ -1,0 +1,117 @@
+{
+  "campaign": "sorting-networks-r01-r08",
+  "repository": "kingsgold/sorting-networks-lean4-sat",
+  "version": "1.0.0",
+  "author": "Zining Li",
+  "affiliation": "Independent Researcher",
+  "baselines": {
+    "leaps_in_bounds_commit": "0663039f52",
+    "leaps_in_bounds_sync_date": "2026-12-18",
+    "sorter_hunter_unique_pareto_networks_n2_to_32": 55,
+    "tomar_2026_v7_doi": "10.5281/zenodo.24845910"
+  },
+  "honest_records_summary": {
+    "strict_Sn_Dn_world_records": 0,
+    "new_pareto_size_depth_records": 0,
+    "notable_record_tying_and_methodological_results": [
+      "4 pairwise non-isomorphic n=28 (size=159, depth=13) sorting networks with distinct L9..L11 exact output-set cardinalities",
+      "End-to-end L5 -> L6 -> L12 SAT rediscovery of a distinct-L6 n=28, depth=13 network (165 comparators, shrunk to 161) in 12.35s unbanded on 1 core",
+      "sn_sat_tool_r06 (~3x speedup over Wang 2025 benchmark: Wang28 L6 rem=7 unbanded SAT in 11.06-11.80s, L7 rem=6 in 2.25s)",
+      "42 drat_check-verified unbanded UNSAT proofs including classical S(4..6), D(4..8), and all 3/3 previously open r02 B1 closures",
+      "Pure-kernel Lean 4.36.0 library (zero Mathlib, 953 total / 728 public theorems, 12/12 leanchecker -v, 621/621 standard axioms only)"
+    ]
+  },
+  "round_audits": {
+    "total_rounds": 8,
+    "all_passed_count": 8,
+    "rounds": {
+      "r01": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r02": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r03": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r04": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r05": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r06": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r07": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0},
+      "r08": {"all_passed": true, "strict_world_records": 0, "new_pareto_records": 0}
+    }
+  },
+  "gpu_colab_t4_summary": {
+    "hardware": "Tesla T4 (sm_75)",
+    "total_runtime_min": 231.7,
+    "parity_mismatches": 0,
+    "self_tests_pass_rate": "100%",
+    "exact_2048_input_mode_b_evals_r02_to_r08": 70830000000,
+    "exact_2048_input_mode_b_evals_label": "70.830B",
+    "concurrent_on_colab_sat_jobs": {
+      "total": 3447,
+      "unsat": 3088,
+      "timeout": 359
+    }
+  },
+  "sat_drat_summary": {
+    "drat_verified_unsat_proofs_total": 42,
+    "drat_verified_by_round": {
+      "r01": 3,
+      "r02": 4,
+      "r03": 4,
+      "r04": 5,
+      "r05": 4,
+      "r06": 7,
+      "r07": 4,
+      "r08": 11
+    },
+    "r02_b1_closures_verified_in_r08": [
+      {
+        "tag": "b1_n28_s155_dl4_to5_s1",
+        "max_ce": 38,
+        "added_clauses": 588832,
+        "solve_sec": 51.34,
+        "drat_verified": true
+      },
+      {
+        "tag": "b1_n30_s172_dl3_to4_s0",
+        "max_ce": 35,
+        "added_clauses": 624745,
+        "solve_sec": 53.93,
+        "drat_verified": true
+      },
+      {
+        "tag": "b1_n30_s172_dl4_to5_s1",
+        "max_ce": 46,
+        "rup_steps": 571198,
+        "solve_sec": 61.68,
+        "drat_sec": 137.86,
+        "drat_verified": true
+      }
+    ],
+    "wang28_benchmarks_sn_sat_tool_r06": {
+      "L7_rem6_unbanded_sec": 2.25,
+      "L6_rem7_unbanded_sec_range": [11.06, 11.80],
+      "distinct_L6_rediscovery_sec": 12.35
+    }
+  },
+  "lean_certification_summary": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib_dependency": false,
+    "modules_checked_by_leanchecker": 12,
+    "total_theorems": 953,
+    "public_theorems": 728,
+    "audited_headline_theorems": 621,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_token_hits": 0,
+    "certified_upper_bounds_n": "1..20",
+    "exact_bounds_proved": "S(1..6), D(1..6)",
+    "unconditional_lower_bounds_through_n": "32..33"
+  },
+  "bundled_witnesses": {
+    "n28_159_13_non_isomorphic_pool": [
+      "witnesses/n28_dl6_sd5_s159_d13.json",
+      "witnesses/n28_dl6_sd7_s159_d13.json",
+      "witnesses/n28_dl6_sd8_s159_d13.json",
+      "witnesses/n28_dl6_sd17_s159_d13.json"
+    ],
+    "n28_165_13_distinct_L6_rediscovery": [
+      "witnesses/BENCH_f5_b_dp_bench_d28_from_L5_L6_rem7_u0899_010_n28_s165_d13.json"
+    ]
+  }
+}

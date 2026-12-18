@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4.36.0 sorting-network certification library, SAT/DRAT tooling, or witness dataset, please cite this repository."
+title: "Pure-Kernel Lean 4 Certification and SAT/DRAT Tooling for Optimal Sorting Networks (n <= 33)"
+authors:
+  - family-names: "Li"
+    given-names: "Zining"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/kingsgold/sorting-networks-lean4-sat"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - sorting networks
+  - Lean 4
+  - formal verification
+  - SAT solving
+  - DRAT
+  - bit-sliced 0-1 principle

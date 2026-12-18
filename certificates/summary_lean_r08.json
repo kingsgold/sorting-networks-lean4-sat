@@ -1,0 +1,90 @@
+{
+  "round": "r08",
+  "track": "lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_dependency": false,
+  "total_theorems": 953,
+  "public_theorems": 728,
+  "r07_copied_files_identical": {
+    "lean-toolchain": true,
+    "lakefile.lean": true,
+    ".gitignore": true,
+    "SortNet/Defs.lean": true,
+    "SortNet/ZeroOne.lean": true,
+    "SortNet/LowerBounds.lean": true,
+    "SortNet/Verify.lean": true,
+    "SortNet/Structural.lean": true,
+    "SortNet/Reachability.lean": true,
+    "SortNet/CertifiedBounds.lean": true,
+    "SortNet/GrandBounds.lean": true,
+    "SortNet/CodishSoundness.lean": true,
+    "SortNet/InterleavedSym.lean": true
+  },
+  "forbidden_hits": 0,
+  "forbidden_details": [],
+  "lake_build_ok": true,
+  "lake_build_sec": 2.36,
+  "leanchecker_ok": true,
+  "leanchecker_modules": {
+    "SortNet.Defs": {
+      "ok": true,
+      "sec": 2.25
+    },
+    "SortNet.ZeroOne": {
+      "ok": true,
+      "sec": 4.3
+    },
+    "SortNet.LowerBounds": {
+      "ok": true,
+      "sec": 5.11
+    },
+    "SortNet.Verify": {
+      "ok": true,
+      "sec": 2.35
+    },
+    "SortNet.Structural": {
+      "ok": true,
+      "sec": 6.09
+    },
+    "SortNet.Reachability": {
+      "ok": true,
+      "sec": 3.89
+    },
+    "SortNet.CertifiedBounds": {
+      "ok": true,
+      "sec": 13.01
+    },
+    "SortNet.GrandBounds": {
+      "ok": true,
+      "sec": 8.41
+    },
+    "SortNet.CodishSoundness": {
+      "ok": true,
+      "sec": 4.94
+    },
+    "SortNet.InterleavedSym": {
+      "ok": true,
+      "sec": 3.37
+    },
+    "SortNet.R08ExactDepth": {
+      "ok": true,
+      "sec": 2.53
+    },
+    "SortNet": {
+      "ok": true,
+      "sec": 16.82
+    }
+  },
+  "axioms_all_standard": true,
+  "axioms_theorems_checked": 621,
+  "nonstandard_axioms": [],
+  "gates": {
+    "lake_build_ok": true,
+    "leanchecker_all_ok": true,
+    "axioms_all_standard": true,
+    "forbidden_zero": true,
+    "r07_files_identical": true
+  },
+  "elapsed_sec": 76.84
+}

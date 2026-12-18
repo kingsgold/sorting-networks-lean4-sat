@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Zero-Mathlib Lean~4.36.0 Certification Library and SAT/DRAT Tooling for Optimal Sorting Networks ($n \le 33$)}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a standalone, zero-Mathlib Lean~4.36.0 formalization (\texttt{SortNet}, $953$ total and $728$ public theorems, \texttt{0 sorry}, \texttt{0 native\_decide}, $12/12$ modules verified by \texttt{lake env leanchecker -v}, and $621/621$ audited headline theorems depending strictly on standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}) together with a C++20 SAT/DRAT encoder (\texttt{sn\_sat\_tool\_r06.cpp}) and five cold-verified $n=28$, depth-$13$ sorting-network witnesses. Across an eight-round GPU and SAT/DRAT search campaign ($70.830\times 10^9$ exact 2048-input evaluations on Tesla T4, $3{,}447$ concurrent SAT jobs, and $42$ \texttt{drat\_check}-verified UNSAT proofs), we obtained \textbf{zero} new strict optimal-size $S(n)$, optimal-depth $D(n)$, or Pareto $(S,D)$ world records relative to 2026-12 literature (\texttt{leaps-in-bounds}, \texttt{SorterHunter}, and Tomar 2026 v7). Instead, our contributions are formal, algorithmic, and structural: pure-kernel Lean~4 certification of all upper bounds for $n=1\dots 20$ with exact \texttt{LeapsInBounds.SortingNetwork} definition parity, unconditional lower bounds through $n=32,33$, formal soundness proofs for modern SAT/GPU symmetry-breaking and window-clamping rules, a $\sim 3\times$ unbanded SAT speedup recovering $n=28, d=13$ from layer $6$ in $11.06$--$11.80$\,s, and four pairwise non-isomorphic $(28, 159, 13)$ sorting networks. All code, witnesses, and cold-verification scripts are hosted at \url{https://github.com/kingsgold/sorting-networks-lean4-sat}.
+\end{abstract}
+
+\section{Scope and Honest Records Statement}
+Let $S(n)$ and $D(n)$ denote the minimum number of comparators and minimum parallel depth of a sorting network on $n$ wires. Following an eight-round (\texttt{r01}--\texttt{r08}) empirical and formal campaign benchmarked against \texttt{daniel-munro/leaps-in-bounds} (commit \texttt{0663039f52}), Bert Dobbelaere's \texttt{SorterHunter} Pareto table ($55$ networks for $n=2\dots 32$), and Tomar's (2026 v7) lower bounds, we explicitly report \textbf{zero strict $S(n)/D(n)$ or Pareto $(S,D)$ world records}. All eight round audits (\texttt{certificates/campaign\_summary\_r01\_r08.json}) passed with zero parity mismatches across $70.830\times 10^9$ exact 2048-input evaluations.
+
+\section{Zero-Mathlib Lean~4.36.0 Certification Library (\texttt{lean/SortNet/})}
+Our formal library (\texttt{12} modules, zero external packages) matches the core definitions of \texttt{LeapsInBounds.SortingNetwork} (\texttt{IsNetwork}, \texttt{Sorts}, \texttt{depth}, \texttt{SizeLowerBound}, \texttt{SizeUpperBound}, \texttt{DepthLowerBound}, \texttt{DepthUpperBound}) directly over \texttt{Nat}. Table~\ref{tab:lean} summarizes the module structure.
+
+\begin{table}[h]
+\centering
+\caption{Module organization of \texttt{lean/SortNet/} (Lean \texttt{v4.36.0}, zero Mathlib, $12/12$ \texttt{leanchecker -v} pass).}
+\label{tab:lean}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Main Certified Results \\
+\midrule
+\texttt{Defs}, \texttt{ZeroOne} & Parity with \texttt{LeapsInBounds}; 0--1 principle; reflection symmetry; $3^p 2^{n-2p}$ leading masks \\
+\texttt{LowerBounds} & Knuth standardization; \texttt{pruneMax}/\texttt{pruneMin}; Kraft step $S(n+1)\ge S(n)+\lceil\log_2(n+1)\rceil$; $S,D(1..4)$ \\
+\texttt{Verify}, \texttt{Structural} & Bit-sliced checker; Knuth Ex.\,37 mandatory adjacent comparators; exact $S,D(5..6)$ \\
+\texttt{Reachability} & \texttt{decide}-free dependency-cone doubling $D(n)\ge\lceil\log_2 n\rceil$; window \& subsumption soundness; $n=11..13$ \\
+\texttt{CertifiedBounds} & Mirror-closure halving; arbitrary-precision \texttt{Nat} bit-sliced kernel checker; $n=14..17$ upper bounds \\
+\texttt{GrandBounds} & Disjoint-component Cartesian output-set factorization; $n=1..20$ upper bounds; $n\le 33$ lower bounds \\
+\texttt{CodishSoundness} & \texttt{oneDown}/\texttt{oneUp} chains; $[f_1, l_z]$ clamping; exact-$U$ Knuth Ex.\,37; pull-up \& endpoint redundancy \\
+\texttt{InterleavedSym}, \texttt{R08ExactDepth} & Parity-decoupled \texttt{interleavedSym}; exact prefix-wire-step depth; soft-depth-tunneling energy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[\texttt{grand\_upper\_bounds\_1\_to\_20} and \texttt{uncond\_bounds\_through\_32\_33}]
+Without \texttt{native\_decide} or external axioms, the Lean~4.36.0 kernel certifies all current literature upper bounds \texttt{SizeUpperBound} and \texttt{DepthUpperBound} for $1 \le n \le 20$ (including $(18,77,11)$, $(19,85,11)$, and $(20,91,11)$ via \texttt{sorts\_disjoint\_append\_iff} and \texttt{embedDisjoint} over up to $3^{10}=59{,}049$ states), exact values $S(1..6)$ and $D(1..6)$, and unconditional lower bounds $S(32) \ge 130$, $S(33) \ge 136$, and $D(33) \ge 9$, alongside conditional lifting from $S(12)\ge 39$, $S(16)\ge 60$, and $S(20)\ge 81$ through $n=32$.
+\end{theorem}
+
+\section{SAT/DRAT Engine (\texttt{sn\_sat\_tool\_r06.cpp}) and $n=28$ Witnesses}
+Our C++20 SAT encoder \texttt{sat/sn\_sat\_tool\_r06.cpp} integrates lossless encodings from Codish et al.~\cite{codish2019} and Wang~\cite{wang2025}: exact last-two-layer constraints (\texttt{--last-maximal} with pull-up guard), mirror-shared incremental \texttt{one\_up}/\texttt{one\_down} auxiliary chains, per-vector active-window $[f_1, l_z]$ clamping, mirror-complement $U$-halving, mandatory adjacent comparators (\texttt{--mand-adj}), controllable partial symmetry breaking (\texttt{--sym-layers}), and channel-permutation window minimization (\texttt{--opt-window --opt-sym}) with Knuth standardization.
+
+\begin{itemize}
+\item \textbf{Benchmark Speedup:} On a single CPU core with Kissat, \texttt{sn\_sat\_tool\_r06} recovers an $(n=28, s=165, d=13)$ network unbanded from \texttt{Wang28 L7} ($\mathrm{rem}=6$) in $2.25$\,s and from \texttt{Wang28 L6} ($\mathrm{rem}=7$, $|U|=899$) in $11.06$--$11.80$\,s ($\sim 3\times$ faster than Wang~\cite{wang2025}), and yields an independent distinct-$L_6$ rediscovery (\texttt{witnesses/BENCH\_...\_n28\_s165\_d13.json}) in $12.35$\,s.
+\item \textbf{Four Non-Isomorphic $(28, 159, 13)$ Witnesses:} Bundled in \texttt{witnesses/n28\_dl6\_sd\{5,7,8,17\}\_s159\_d13.json}; exact component-product evaluation confirms all four sort $2^{28}$ inputs and exhibit pairwise distinct output-set cardinality trajectories $(|O(L_9)|, |O(L_{10})|, |O(L_{11})|) \in \{(263,118,67), (259,118,69), (259,114,63), (246,120,63)\}$.
+\item \textbf{42 DRAT-Verified UNSAT Proofs:} Generated with \texttt{CaDiCaL} and verified with \texttt{drat\_check} across `r01`--`r08`, including classical $S(4..6)$, $D(4..8)$, and all $3/3$ previously open Round-2 \texttt{B1} cardinality-depth closures (\texttt{n28\_s155\_dl4\_to5\_s1}, \texttt{n30\_s172\_dl3\_to4\_s0}, \texttt{n30\_s172\_dl4\_to5\_s1}, totaling $\sim 1.78\times 10^6$ added clauses/RUP steps).
+\end{itemize}
+
+\section{Cold Verification}
+Running \texttt{OMP\_NUM\_THREADS=1 python3 -B verify\_all.py} cold-verifies all five $n=28, d=13$ witnesses via exact component-product output-set computation, proves pairwise non-isomorphism of the four $(28, 159, 13)$ networks, compiles \texttt{sat/sn\_sat\_tool\_r06.cpp} with \texttt{g++ -O2 -std=c++20} and cross-checks \texttt{verify-oset}, scans \texttt{lean/} for forbidden tokens ($0$ hits), and validates \texttt{certificates/}. Running \texttt{bash lean/verify\_lean.sh} replays \texttt{lake build}, all $12/12$ \texttt{lake env leanchecker -v} kernel checks, and all $621$ \texttt{\#print axioms} checks on a single core.
+
+\begin{thebibliography}{9}
+\bibitem{codish2019}
+M. Codish, L. Cruz-Filipe, M. Frank, and P. Schneider-Kamp,
+\emph{Sorting nine inputs requires twenty-five comparisons},
+J. Comput. Syst. Sci. \textbf{104} (2019), 184--201.
+
+\bibitem{wang2025}
+C. Wang,
+\emph{Depth-13 Sorting Networks for 28 Channels},
+arXiv:2511.04107, 2025.
+
+\bibitem{leaps}
+D. Munro et al.,
+\emph{Leaps in Bounds},
+\url{https://github.com/daniel-munro/leaps-in-bounds}, 2026.
+
+\bibitem{dobbelaere}
+B. Dobbelaere,
+\emph{SorterHunter: Optimal Sorting Networks},
+\url{https://bertdobbelaere.github.io/sorting_networks.html}, accessed December 2026.
+\end{thebibliography}
+
+\end{document}

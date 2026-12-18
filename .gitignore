@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.lake/
+lean/.lake/
+*.o
+*.out
+sn_sat_tool_r06
+verification_report.json
+*.aux
+*.log
+*.toc
+*.pdf
+PUBLISH_HANDOFF.md
